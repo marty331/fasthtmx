@@ -1,6 +1,6 @@
 from typing import List
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 
 class BookBase(BaseModel):
@@ -17,7 +17,7 @@ class Book(BookBase):
     id: str
 
     class Config:
-        orm_mode = True
+        model_config = ConfigDict(from_attributes=True)
 
 
 class AuthorBase(BaseModel):
@@ -35,4 +35,4 @@ class Author(AuthorBase):
     books: List[Book] = []
 
     class Config:
-        orm_mode = True
+        model_config = ConfigDict(from_attributes=True)
